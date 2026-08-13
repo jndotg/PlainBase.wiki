@@ -1,6 +1,6 @@
 # Team Module
 
-Config file: `modules/team.yml` — current version: **1.0** — [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/team.yml)
+Config file: `modules/team.yml` — current version: **1.1** — [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/team.yml)
 Enable via `config.yml` → `modules.team: true`
 
 ## Features
@@ -10,11 +10,11 @@ Enable via `config.yml` → `modules.team: true`
 - **Two roles per team**, independent per team if a player is in several: `MEMBER` and `ADMIN`.
   - Every server OP (and anyone with `plainbase.admin` / `plainbase.team.admin`) automatically acts as admin on **every** team, regardless of stored role.
   - Everyone else starts as `MEMBER` when joining a team. Members may only leave; admins can invite/add/kick/setrole/manage requests.
-  - Promote/demote with `/team <team> setrole <player> <member|admin>` — only an existing admin (or console) can do this.
+  - Promote/demote with `/team setrole <team> <player> <member|admin>` — only an existing admin (or console) can do this.
 - **Join flow, two ways:**
-  - `/team <team> invite <player>` → the player gets a message immediately (or a reminder on next join if offline) and must run `/team accept [team]` or `/team deny [team]`.
-  - `/team <team> add <player>` → adds the player directly, no confirmation needed.
-  - `/team <team> request` → a player asks to join; every **admin of that team** who is online gets notified and can `/team <team> add <player>` (accept) or `/team <team> deny-request <player>` (reject).
+  - `/team invite <team> <player>` → the player gets a message immediately (or a reminder on next join if offline) and must run `/team accept [team]` or `/team deny [team]`.
+  - `/team add <team> <player>` → adds the player directly, no confirmation needed.
+  - `/team request <team>` → a player asks to join; every **admin of that team** who is online gets notified (and can check back later with `/team requests <team>`) and can `/team add <team> <player>` (accept) or `/team reject <team> <player>` (reject).
 - **`max-teams-per-player`** (config, default `1`) caps how many teams a single player can belong to at once. Invites, adds and requests are all blocked once the cap is hit.
 - **Vanilla scoreboard mirror.** Every team is mirrored to a real scoreboard team named `pb_<id>` on the server's main scoreboard, so **any** vanilla command that accepts a target selector can target a PlainBase team, e.g.:
   ```
@@ -26,22 +26,29 @@ Enable via `config.yml` → `modules.team: true`
   > **Folia:** Folia currently [considers all scoreboard API broken](https://github.com/PaperMC/Folia) (unrelated to PlainBase). On Folia the scoreboard mirror is automatically disabled — team membership, roles, commands and placeholders all work exactly the same, you just can't use `@a[team=pb_<id>]` selectors there.
 
 ## Commands
+
+Grammar is always **action first**: `/team <action> [team] [player] [role]`. Run bare `/team` for a permission-aware help listing — it only shows the subcommands you can actually use.
+
 | Command | Description | Permission |
 | :--- | :--- | :--- |
 | `/team list` | List all configured teams with member counts. | `plainbase.team.list` |
-| `/team <team> info` | Show a team's members and their roles. | `plainbase.team.info` |
+| `/team info [team]` | No team given: your own teams + roles. With a team: that team's members. | `plainbase.team.info` |
+| `/team invites` | List your own pending invites. | `plainbase.team.invites` |
 | `/team accept [team]` | Accept a pending invite. Team is optional if you only have one pending invite. | `plainbase.team.accept` |
 | `/team deny [team]` | Decline a pending invite. | `plainbase.team.deny` |
 | `/team leave [team]` | Leave a team you're in. Team is optional if you're only in one. | `plainbase.team.leave` |
-| `/team <team> request` | Ask to join a team — notifies its online admins. | `plainbase.team.request` |
-| `/team <team> invite <player>` | Invite a player (they must accept/deny). Admin-only. | `plainbase.team.invite` |
-| `/team <team> add <player>` | Add a player directly, no confirmation. Admin-only. | `plainbase.team.add` |
-| `/team <team> kick <player>` | Remove a player from the team. Admin-only. | `plainbase.team.kick` |
-| `/team <team> setrole <player> <member\|admin>` | Change a player's role in the team. Admin-only. | `plainbase.team.setrole` |
-| `/team <team> deny-request <player>` | Reject a pending join request. Admin-only. | `plainbase.team.deny` |
+| `/team request <team>` | Ask to join a team — notifies its online admins. | `plainbase.team.request` |
+| `/team requests <team>` | List a team's pending join requests. Admin-only. | `plainbase.team.requests` |
+| `/team invite <team> <player>` | Invite a player (they must accept/deny). Admin-only. | `plainbase.team.invite` |
+| `/team add <team> <player>` | Add a player directly, no confirmation. Also accepts a pending join request. Admin-only. | `plainbase.team.add` |
+| `/team kick <team> <player>` | Remove a player from the team. Admin-only. | `plainbase.team.kick` |
+| `/team reject <team> <player>` | Reject a pending join request. Admin-only. | `plainbase.team.reject` |
+| `/team setrole <team> <player> <member\|admin>` | Change a player's role in the team. Admin-only. | `plainbase.team.setrole` |
 | *(all Team commands)* | Grants every permission of this module, and acts as admin on every team. | `plainbase.team.admin` |
 
-Like every PlainBase command, all of the above default to **OP only** — grant the ones you want regular players to self-serve (`accept`, `deny`, `leave`, `request`, `list`, `info` are the usual candidates) via your permissions plugin. See [Permissions](https://github.com/j-gaertig/PlainBase/wiki/Permissions).
+"Admin-only" above means: the sender needs the listed permission node **and** must pass as admin for that specific team — either an actual stored `ADMIN` role in it, or OP / `plainbase.admin` / `plainbase.team.admin` as a blanket bypass. Having only the permission node without the per-team admin role (or bypass) still gets "You must be a team admin of `<team>` to do this."
+
+Like every PlainBase command, all of the above default to **OP only** — grant the ones you want regular players to self-serve (`accept`, `deny`, `leave`, `request`, `requests`, `invites`, `list`, `info` are the usual candidates) via your permissions plugin. Every subcommand also has its own `team.commands.<name>.enabled` toggle in `modules/team.yml` if you want to disable just one without touching permissions. See [Permissions](https://github.com/j-gaertig/PlainBase/wiki/Permissions).
 
 ## Placeholders (requires PlaceholderAPI)
 | Placeholder | Description |
@@ -59,9 +66,24 @@ Like every PlainBase command, all of the above default to **OP only** — grant 
 team:
   enabled: true
   max-teams-per-player: 1
+
+  # Every subcommand has its own toggle here. "team" is the master switch
+  # for the whole /team command tree — the rest are per-action fine control.
   commands:
-    team:
-      enabled: true
+    team: { enabled: true }
+    list: { enabled: true }
+    info: { enabled: true }
+    invites: { enabled: true }
+    accept: { enabled: true }
+    deny: { enabled: true }
+    leave: { enabled: true }
+    request: { enabled: true }
+    requests: { enabled: true }
+    invite: { enabled: true }
+    add: { enabled: true }
+    kick: { enabled: true }
+    reject: { enabled: true }
+    setrole: { enabled: true }
 
 teams:
   red:
@@ -77,18 +99,5 @@ teams:
 messages:
   # every player-facing line — full MiniMessage, %player%/%team%/%role%/%staff% placeholders
   ...
-
-commands:
-  team: { enabled: true }
-  invite: { enabled: true }
-  add: { enabled: true }
-  kick: { enabled: true }
-  leave: { enabled: true }
-  request: { enabled: true }
-  accept: { enabled: true }
-  deny: { enabled: true }
-  setrole: { enabled: true }
-  list: { enabled: true }
-  info: { enabled: true }
 ```
 Runtime data (membership/roles/invites/requests) lives in `plugins/PlainBase/data/teams/*.yml` — don't edit `modules/team.yml`'s `teams:` section expecting it to change who's already a member; that only defines which teams *exist*.
