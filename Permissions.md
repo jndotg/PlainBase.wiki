@@ -33,6 +33,7 @@ Use the highest admin node that fits your rank structure instead of granting doz
 | Vanish | [Module-Vanish](Module-Vanish) |
 | Menu | [Module-Menu](Module-Menu) |
 | Moderation | [Module-Moderation](Module-Moderation) |
+| Team | [Module-Team](Module-Team) |
 
 ## General management permissions
 | Command | Permission |

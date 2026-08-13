@@ -21,6 +21,7 @@ This wiki is the full reference for every module, every config option and the pl
 | [Vanish](Module-Vanish) | Hide players from other players, the tab list and mobs |
 | [Menu](Module-Menu) | Config-driven, locked GUI menus |
 | [Moderation](Module-Moderation) | Ban / tempban / unban / kick / IP-ban with database storage |
+| [Team](Module-Team) | Config-defined player groups with roles, invites and a scoreboard selector mirror |
 
 ## More
 - [Planned Features](Planned-Features)

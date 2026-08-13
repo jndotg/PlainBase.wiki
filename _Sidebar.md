@@ -15,6 +15,7 @@
 - [Vanish](Module-Vanish)
 - [Menu](Module-Menu)
 - [Moderation](Module-Moderation)
+- [Team](Module-Team)
 
 **More**
 - [Planned Features](Planned-Features)
