@@ -1,7 +1,9 @@
 # Messages & Broadcasts Module
 
-Config file: `modules/messages.yml` — current version: **1.0**
+Config file: `modules/messages.yml` — current version: **1.0** — [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/messages.yml)
 Enable via `config.yml` → `modules.messages: true`
+
+> ⚠ In an upcoming version, `broadcasts.enabled` will default to `false` in the shipped config (the example broadcast texts reference commands like `/report` that likely don't exist on a fresh server). Check the [Releases page](https://github.com/j-gaertig/PlainBase/releases) — if you're on that version, write your own broadcast text and enable it deliberately.
 
 ## Features
 - Custom **join** and **quit** messages, plus a dedicated message shown only on a player's **first ever join**.

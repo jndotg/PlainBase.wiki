@@ -1,7 +1,9 @@
 # Join Items Module
 
-Config file: `modules/joinitems.yml` — current version: **1.1**
+Config file: `modules/joinitems.yml` — current version: **1.1** — [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/joinitems.yml)
 Enable via `config.yml` → `modules.joinitems: true`
+
+> ⚠ In an upcoming version, every item under `items:` gets its own `enabled: true/false` flag (defaulting to `false` in the shipped example config). Reason: previously, simply flipping `modules.joinitems: true` on immediately gave every player the 5 example items in slots 0/2/4/6/8 — overwriting whatever was already there. Check the [Releases page](https://github.com/j-gaertig/PlainBase/releases); if you're on that version, you now set `enabled: true` per item you actually want live.
 
 ## Features
 - Automatically gives a configurable set of items to every player when they join.

@@ -1,6 +1,6 @@
 # Spawn Module
 
-Config file: `modules/spawn.yml` — current version: **1.2**
+Config file: `modules/spawn.yml` — current version: **1.2** — [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/spawn.yml)
 Enable via `config.yml` → `modules.spawn: true`
 
 ## Features

@@ -22,6 +22,10 @@ This wiki is the full reference for every module, every config option and the pl
 | [Menu](Module-Menu) | Config-driven, locked GUI menus |
 | [Moderation](Module-Moderation) | Ban / tempban / unban / kick / IP-ban with database storage |
 
+## More
+- [Planned Features](Planned-Features)
+- [Support & Community](Support-and-Community)
+
 ## Links
 - [GitHub Repository](https://github.com/j-gaertig/PlainBase)
 - [Releases](https://github.com/j-gaertig/PlainBase/releases)

@@ -1,6 +1,6 @@
 # Teleport Module (TPA & RTP)
 
-Config file: `modules/teleport.yml` — current version: **1.0**
+Config file: `modules/teleport.yml` — current version: **1.0** — [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/teleport.yml)
 Enable via `config.yml` → `modules.teleport: true`
 
 This module has two independent sub-systems, TPA and RTP, each with its own `enabled` flag, so you can run one without the other.

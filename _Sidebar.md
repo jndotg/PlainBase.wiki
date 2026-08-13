@@ -17,4 +17,6 @@
 - [Moderation](Module-Moderation)
 
 **More**
+- [Planned Features](Planned-Features)
+- [Support & Community](Support-and-Community)
 - [FAQ / Troubleshooting](FAQ)

@@ -1,9 +1,11 @@
 # Moderation Module (Ban, Tempban, Kick & IP-Ban)
 
-Config file: `modules/moderation.yml` — current version: **2.0**
+Config file: `modules/moderation.yml` — current version: **2.0** — [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/moderation.yml)
 Enable via `config.yml` → `modules.moderation: true`
 
 This is the only module backed by a **real database** instead of a YAML file — punishments are persisted in SQLite or MySQL, not `plugins/PlainBase/config.yml`.
+
+> **Note on this file's structure (if it looks different from other modules):** every other module config nests everything under one top-level key matching the module name (e.g. `vanish:`, `menu:`). `moderation.yml` does **not** — `ban:`, `kick:`, `ip-ban:`, `storage:`, `broadcast:`, `messages:` and `commands:` are all separate top-level sections instead of being nested under a single `moderation:` key. This is intentional (not a bug) but is a known inconsistency with the rest of the plugin — keep it in mind when comparing this file's layout to e.g. [Vanish](Module-Vanish) or [Menu](Module-Menu).
 
 ## Features
 - Custom **ban / tempban / unban / kick / IP-ban** system. These commands **replace** vanilla's `/ban` and `/kick` and use their own storage instead of the server's vanilla ban list.

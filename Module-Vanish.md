@@ -1,6 +1,6 @@
 # Vanish Module
 
-Config file: `modules/vanish.yml` — current version: **1.1**
+Config file: `modules/vanish.yml` — current version: **1.1** — [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/vanish.yml)
 Enable via `config.yml` → `modules.vanish: true`
 
 ## Features

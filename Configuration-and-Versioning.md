@@ -45,9 +45,25 @@ This is **not** a cosmetic comment. On every plugin startup:
 - It does **not** block the module from loading just because the version is old — the module still runs with whatever values it can read (missing keys fall back to safe in-code defaults, but new features tied to new keys simply won't be configurable until you update the file).
 
 ### What you should do when you see the warning
-1. Get the corresponding default file for the version you just installed — the cleanest way is to look at the shipped `resources/modules/<name>.yml` (or `config.yml`) for the release you updated to, e.g. via the repo tag on GitHub.
+1. Get the corresponding default file for the version you just installed — links below always point at the current `main` branch (i.e. whatever the latest release ships).
 2. Manually port over your custom values (item names, locations, messages, cooldowns, etc.) into the new structure, then copy the new `version:` line as-is.
 3. `/plainbase reload` — the warning disappears once your on-disk version matches the required one.
+
+> **🛠 A config updater/migration tool is in development** — the plan is for a future PlainBase version to diff your on-disk config against the current default and let you merge/apply the missing keys automatically (`/plainbase update-config` or similar), instead of manual copy-pasting. Not available yet; this page will be updated once it ships.
+
+### Current default config files (always up to date with `main`)
+| File | Link |
+| :--- | :--- |
+| `config.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/config.yml) |
+| `modules/spawn.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/spawn.yml) |
+| `modules/teleport.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/teleport.yml) |
+| `modules/messages.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/messages.yml) |
+| `modules/joinitems.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/joinitems.yml) |
+| `modules/vanish.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/vanish.yml) |
+| `modules/menu.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/menu.yml) |
+| `modules/moderation.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/moderation.yml) |
+
+Click "Raw" on any of those pages to get a direct download link for that file. Each module page below also links directly to its own config file.
 
 ### Why versions bump
 A config file's version number only increases when its **structure** changes (new keys, removed keys, renamed keys) — not for every release. A module can go through several PlainBase releases without its config version changing at all if nothing about its config structure changed.
