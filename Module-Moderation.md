@@ -5,7 +5,9 @@ Enable via `config.yml` → `modules.moderation: true`
 
 This is the only module backed by a **real database** instead of a YAML file — punishments are persisted in SQLite or MySQL, not `plugins/PlainBase/config.yml`.
 
-> **Note on this file's structure (if it looks different from other modules):** every other module config nests everything under one top-level key matching the module name (e.g. `vanish:`, `menu:`). `moderation.yml` does **not** — `ban:`, `kick:`, `ip-ban:`, `storage:`, `broadcast:`, `messages:` and `commands:` are all separate top-level sections instead of being nested under a single `moderation:` key. This is intentional (not a bug) but is a known inconsistency with the rest of the plugin — keep it in mind when comparing this file's layout to e.g. [Vanish](Module-Vanish) or [Menu](Module-Menu).
+Enabling this module (or `ban`/`kick`/`ip-ban` inside it) only makes the commands available — nobody is punished automatically, a staff member always has to run `/ban`, `/kick` etc. themselves first.
+
+> **This file's structure differs from other modules:** every other module config nests everything under one top-level key matching the module name (e.g. `vanish:`, `menu:`). `moderation.yml` does **not** — `ban:`, `kick:`, `ip-ban:`, `storage:`, `broadcast:`, `messages:` and `commands:` are separate top-level sections instead. Intentional, not a bug — just don't expect the same layout as e.g. [Vanish](Module-Vanish) or [Menu](Module-Menu).
 
 ## Features
 - Custom **ban / tempban / unban / kick / IP-ban** system. These commands **replace** vanilla's `/ban` and `/kick` and use their own storage instead of the server's vanilla ban list.
