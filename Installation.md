@@ -17,7 +17,7 @@
 6. Edit the corresponding `modules/<name>.yml` file to configure that module, then `/plainbase reload` again.
 
 ## Optional Soft Dependencies
-- **PlaceholderAPI** — if installed, PlainBase automatically registers its `%plainbase_*%` placeholder expansion. Not required; everything else works without it. See [PlaceholderAPI](PlaceholderAPI).
+- **PlaceholderAPI** — if installed, PlainBase automatically registers its `%plainbase_*%` placeholder expansion. It's optional; everything else works fine without it. See [PlaceholderAPI](PlaceholderAPI).
 
 ## Updating PlainBase
 1. Replace the old jar in `plugins/` with the new one and restart the server.
