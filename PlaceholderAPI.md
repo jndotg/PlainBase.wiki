@@ -1,16 +1,34 @@
-# PlaceholderAPI Support
+# PlaceholderAPI
 
-- **Optional soft dependency** — PlainBase works fully without PlaceholderAPI installed. If it's missing, PlainBase simply never registers an expansion and moves on; no errors, no missing functionality outside of the placeholders themselves.
-- If PlaceholderAPI **is** installed, the `%plainbase_*%` expansion is registered automatically on startup. The bridge code isolates PlaceholderAPI's classloading so a PAPI failure can never crash PlainBase itself.
-- Placeholders are resolved wherever PlainBase renders MiniMessage text that also passes through PAPI: menu titles, item names/lore, and other configurable messages.
+PlaceholderAPI is optional. PlainBase registers its `plainbase` expansion when PlaceholderAPI is installed. Without it, PlainBase runs normally, but PlaceholderAPI tokens are unavailable.
 
-## Available placeholders
-| Placeholder | Description |
-| :--- | :--- |
-| `%plainbase_version%` | The currently installed PlainBase version. |
-| `%plainbase_vanished%` | Whether the player is currently vanished (`true`/`false`). |
-| `%plainbase_moderation_bancount%` | How many times the player has ever been banned (from the [Moderation module](Module-Moderation)). |
-| `%plainbase_moderation_kickcount%` | How many times the player has ever been kicked. |
-| `%plainbase_moderation_banned%` | Whether the player currently has an active ban (`true`/`false`). |
+PlainBase resolves PlaceholderAPI values only in text fields where the relevant module calls the PlaceholderAPI bridge. Menu titles, item names, lore, and messages support it. Check module details before assuming every text field supports external placeholders.
 
-You can of course also use any *other* plugin's PlaceholderAPI placeholders (e.g. `%player_name%`, Vault/economy placeholders, ...) anywhere PlainBase resolves PAPI placeholders — most notably inside [Menu](Module-Menu) configs.
+## PlainBase placeholders
+
+| Placeholder | Result |
+| --- | --- |
+| `%plainbase_version%` | Installed PlainBase version |
+| `%plainbase_vanished%` | `true` if the viewing player is vanished |
+| `%plainbase_moderation_bancount%` | Player's recorded ban count |
+| `%plainbase_moderation_kickcount%` | Player's recorded kick count |
+| `%plainbase_moderation_banned%` | `true` if the player has an active ban |
+| `%plainbase_spawn_enabled%` | Whether global spawn is enabled |
+| `%plainbase_spawn_world%` | Configured global spawn world |
+| `%plainbase_spawn_x%`, `%plainbase_spawn_y%`, `%plainbase_spawn_z%` | Configured global spawn coordinates |
+| `%plainbase_firstspawn_enabled%` | Whether first-join spawn is enabled |
+| `%plainbase_firstspawn_world%` | Configured first-join spawn world |
+| `%plainbase_firstspawn_x%`, `%plainbase_firstspawn_y%`, `%plainbase_firstspawn_z%` | Configured first-join spawn coordinates |
+| `%plainbase_teleport_tpa_autoaccept%` | Whether auto-accept is enabled for the viewing player |
+| `%plainbase_joinitems_count%` | Number of configured item entries, including disabled entries |
+| `%plainbase_vanish_cansee%` | Whether the viewing player has `plainbase.vanish.see` |
+| `%plainbase_menu_count%` | Number of loaded menu entries |
+| `%plainbase_team_names%` | Comma-separated team IDs for the viewing player |
+| `%plainbase_team_count%` | Number of teams the viewing player belongs to |
+| `%plainbase_team_primary%` | First team ID, or empty text |
+| `%plainbase_team_pending_invites%` | Pending invite count for the viewing player |
+| `%plainbase_teams_count%` | Number of configured teams |
+| `%plainbase_team_role_<team>%` | `member`, `admin`, or `none` for that team |
+| `%plainbase_team_members_<team>%` | Member count for the specified team |
+
+Other PlaceholderAPI expansions can be used in PlainBase fields that resolve PlaceholderAPI values. See [Menu](Module-Menu) for supported fields.

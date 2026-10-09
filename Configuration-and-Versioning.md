@@ -1,94 +1,39 @@
-# Configuration & Config Versioning
+# Configuration and versioning
 
-This is the most important page if you're updating PlainBase or maintaining a config over multiple versions. **Read this before reporting a config-related bug.**
+PlainBase stores its main settings in `plugins/PlainBase/config.yml` and module settings in `plugins/PlainBase/modules/`. The main file controls which modules are active. Each module file contains that module's settings.
 
-## How configuration is structured
+## Modules and files
 
-PlainBase splits its configuration into a **main file** and **one file per module**:
+The current main configuration lists `spawn`, `joinitems`, `messages`, `teleport`, `vanish`, `menu`, `moderation`, and `team`. All are set to `false` by default. A module file is created when its module is enabled and loaded.
 
-- `plugins/PlainBase/config.yml` — only lists which modules are enabled (`modules: <name>: true/false`). It has no feature settings itself.
-- `plugins/PlainBase/modules/<name>.yml` — one file per module (`spawn.yml`, `teleport.yml`, `messages.yml`, `joinitems.yml`, `vanish.yml`, `menu.yml`, `moderation.yml`), each holding that module's settings.
+Edit `modules.<name>` in `config.yml`, then run `/plainbase reload` or restart. `/plainbase toggle <module>` changes the value, saves the main config, and reloads modules. Both commands require `plainbase.admin`.
 
-Module files are only created on disk once the module has been loaded at least once (i.e. after you enable it and reload/restart, or on first successful startup for modules already `true` in code).
+If a module key is missing, the code currently treats it as enabled. Keep the module list in the main config intact when editing it.
 
-### Enabling/disabling a module
-Two ways:
-1. Edit `config.yml` → `modules.<name>: true`, then `/plainbase reload` or restart.
-2. Live-toggle with `/plainbase toggle <module>` (requires `plainbase.admin`) — flips the value in `config.yml`, saves it, and reloads modules immediately. No restart needed either way.
+## Config version checks
 
-> **Note on defaults:** in the shipped `config.yml` every module defaults to `false` (opt-in). If a module entry is *missing entirely* from your `config.yml` (e.g. after a manual edit), the plugin's internal code fallback is `true` for that lookup — so always check `config.yml` explicitly rather than assuming a module is off just because you don't remember enabling it.
+The plugin compares `version` in `config.yml` and each loaded module file against values in the installed JAR. Current source values:
 
-## The version system (how it works)
-
-Every config file PlainBase ships — `config.yml` and every file in `modules/` — ends with:
-
-```yaml
-# DO NOT EDIT BELOW UNLESS YOU KNOW WHAT YOU ARE DOING
-version: X.Y
-```
-
-This is **not** a cosmetic comment. On every plugin startup:
-
-1. PlainBase's code keeps a hardcoded map of the **latest known version** for every config file (`config.yml`, `spawn.yml`, `teleport.yml`, etc.), one entry per file, bundled with that specific plugin build.
-2. It reads the `version:` value at the bottom of your file on disk.
-3. If **your version is lower than the latest known version**, PlainBase logs a warning to the console:
-   ```
-   !!! OUTDATED CONFIG: modules/spawn.yml !!!
-   Your version: 1.0 | Required: 1.2
-   Please check GitHub for the latest version and update your file.
-   ```
-4. **Every time an OP joins the server**, they additionally get an in-game warning message (red, bold `[PlainBase]` prefix) for every outdated file — main config and every module file are checked independently.
-
-### What PlainBase does *not* do
-- It does **not** automatically merge, migrate or rewrite your config file.
-- It does **not** add new keys to your existing file for you.
-- It does **not** block the module from loading just because the version is old — the module still runs with whatever values it can read (missing keys fall back to safe in-code defaults, but new features tied to new keys simply won't be configurable until you update the file).
-
-### What you should do when you see the warning
-1. Get the corresponding default file for the version you just installed — links below always point at the current `main` branch (i.e. whatever the latest release ships).
-2. Manually port over your custom values (item names, locations, messages, cooldowns, etc.) into the new structure, then copy the new `version:` line as-is.
-3. `/plainbase reload` — the warning disappears once your on-disk version matches the required one.
-
-> **🛠 A config updater/migration tool is in development** — the plan is for a future PlainBase version to diff your on-disk config against the current default and let you merge/apply the missing keys automatically (`/plainbase update-config` or similar), instead of manual copy-pasting. Not available yet; this page will be updated once it ships.
-
-### Current default config files (always up to date with `main`)
-| File | Link |
-| :--- | :--- |
-| `config.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/config.yml) |
-| `modules/spawn.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/spawn.yml) |
-| `modules/teleport.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/teleport.yml) |
-| `modules/messages.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/messages.yml) |
-| `modules/joinitems.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/joinitems.yml) |
-| `modules/vanish.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/vanish.yml) |
-| `modules/menu.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/menu.yml) |
-| `modules/moderation.yml` | [View on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/moderation.yml) |
-
-Click "Raw" on any of those pages to get a direct download link for that file. Each module page below also links directly to its own config file.
-
-### Why versions bump
-A config file's version number only increases when its **structure** changes (new keys, removed keys, renamed keys) — not for every release. A module can go through several PlainBase releases without its config version changing at all if nothing about its config structure changed.
-
-### Current latest versions (as of the version this page was written for)
-| File | Latest Version |
-| :--- | :--- |
-| `config.yml` | 1.6 |
+| File | Required version |
+| --- | ---: |
+| `config.yml` | 1.7 |
 | `modules/spawn.yml` | 1.2 |
+| `modules/joinitems.yml` | 1.2 |
+| `modules/messages.yml` | 1.1 |
 | `modules/teleport.yml` | 1.0 |
-| `modules/messages.yml` | 1.0 |
-| `modules/joinitems.yml` | 1.1 |
 | `modules/vanish.yml` | 1.1 |
-| `modules/menu.yml` | 1.0 |
+| `modules/menu.yml` | 1.1 |
 | `modules/moderation.yml` | 2.0 |
+| `modules/team.yml` | 1.2 |
 
-> These numbers change over time as PlainBase evolves. Always trust the in-game/console warning over this table — it always reflects the exact jar you're running.
+At startup, the plugin logs a warning for a checked file whose version is lower than expected. A player with `plainbase.admin` also sees a warning on join. Disabled module configs are not checked until loaded.
 
-## Reload cycle
-`/plainbase reload`, `/plainbase toggle <module>` and plugin startup all funnel through the same internal reload:
-1. Stop all currently active modules (cancel scheduled broadcasts, unregister listeners).
-2. Re-read every module config file from disk.
-3. Re-run the setup for every module that is currently enabled.
+A warning does not migrate or rewrite a file. Compare it with the default file for the installed release, copy custom values into the current structure, and update the version after checking the settings. The repository's `main` branch can be newer than the JAR installed on your server.
 
-This means editing a `modules/*.yml` file and running `/plainbase reload` is always safe and instant — no restart required for config changes, ever.
+## Reloading
 
-## MiniMessage formatting
-Every text field you can configure (messages, item names, lore, menu titles, ban/kick screens, broadcasts) uses [MiniMessage](https://docs.advntr.dev/minimessage/format.html) syntax, e.g. `<red>`, `<green>`, `<gradient:gold:yellow>...</gradient>`, `<bold>`. Placeholders like `%player%` are simple string substitutions done before MiniMessage parsing; PlaceholderAPI placeholders (`%plainbase_*%`, `%player_name%`, ...) are resolved separately if PlaceholderAPI is installed — see [PlaceholderAPI](PlaceholderAPI).
+`/plainbase reload` stops active modules, reloads the main configuration, and loads modules whose main `modules` value is true. Use it after editing settings. Some commands also save runtime changes, such as spawn commands updating the spawn config.
+
+## MiniMessage and placeholders
+
+Configured text uses MiniMessage where supported by the module. Common tags include `<red>`, `<bold>`, and `<gradient:gold:yellow>text</gradient>`. PlainBase tokens such as `%player%` are replaced by the relevant module. PlaceholderAPI tokens are available only when PlaceholderAPI is installed and in fields that resolve them. See [PlaceholderAPI](PlaceholderAPI) and the module pages.

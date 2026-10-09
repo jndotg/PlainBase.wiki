@@ -1,6 +1,6 @@
 # Teleport Module (TPA & RTP)
 
-Config file: `modules/teleport.yml` — current version: **1.0** — [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/teleport.yml)
+Config file: `modules/teleport.yml` : current version: **1.0** : [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/teleport.yml)
 Enable via `config.yml` → `modules.teleport: true`
 
 This module has two independent sub-systems, TPA and RTP, each with its own `enabled` flag, so you can run one without the other.
@@ -8,8 +8,8 @@ This module has two independent sub-systems, TPA and RTP, each with its own `ena
 ## TPA (player-to-player teleport requests)
 - Send a request to teleport to another player, or invite them to teleport to you.
 - Requests time out automatically (`request_timeout`, default 300s).
-- **Auto-accept**: toggle with `/tpauto` to automatically accept incoming requests from anyone — this preference persists across logout/login.
-- Optional teleport countdown (`counter`) before the actual teleport happens, which cancels if you move, take damage, die, or interact — fully configurable which of those trigger a cancel.
+- **Auto-accept**: toggle with `/tpauto` to automatically accept incoming requests from anyone : this preference persists across logout/login.
+- Optional teleport countdown (`counter`) before the actual teleport happens, which cancels if you move, take damage, die, or interact : fully configurable which of those trigger a cancel.
 - Teleports use Paper's async teleport API and are Folia-safe.
 
 | Command | Description | Permission |
@@ -26,7 +26,7 @@ This module has two independent sub-systems, TPA and RTP, each with its own `ena
 - Teleports the player to a random, safe location in their current world.
 - **Cooldown** between uses (`cooldown`, seconds).
 - Same optional countdown-with-cancel-conditions system as TPA.
-- **Safety blacklist**: rejects locations in listed biomes (e.g. `ocean`) or where the landing/surrounding block is in the `blocks` blacklist (water, lava, cacti, cauldrons, powder snow, void/barrier/portal blocks, etc.) — keeps you from spawning into open water, damage sources or the void.
+- **Safety blacklist**: rejects locations in listed biomes (e.g. `ocean`) or where the landing/surrounding block is in the `blocks` blacklist (water, lava, cacti, cauldrons, powder snow, void/barrier/portal blocks, etc.) : keeps you from spawning into open water, damage sources or the void.
 
 | Command | Description | Permission |
 | :--- | :--- | :--- |
@@ -46,7 +46,7 @@ tpa:
   counter:
     enabled: true
     seconds: 3
-    # allowed values: move, damage, death, interact — leave empty for no cancellation
+    # allowed values: move, damage, death, interact : leave empty for no cancellation
     cancel_on: [move, damage, death, interact]
   commands:
     tpa: { enabled: true }
@@ -70,4 +70,4 @@ rtp:
   commands:
     rtp: { enabled: true }
 ```
-Block/biome names use vanilla Bukkit `Material`/`Biome` enum names — extend the lists with any other material or biome key you want to blacklist.
+Block/biome names use vanilla Bukkit `Material`/`Biome` enum names : extend the lists with any other material or biome key you want to blacklist.

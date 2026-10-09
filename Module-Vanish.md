@@ -1,6 +1,6 @@
 # Vanish Module
 
-Config file: `modules/vanish.yml` — current version: **1.1** — [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/vanish.yml)
+Config file: `modules/vanish.yml` : current version: **1.1** : [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/vanish.yml)
 Enable via `config.yml` → `modules.vanish: true`
 
 ## Features
@@ -13,7 +13,7 @@ Enable via `config.yml` → `modules.vanish: true`
   - can optionally be **invincible** (`invincible`),
   - can optionally have **no collision** and **no step sound** for full stealth,
   - can optionally hide their join/quit messages from the rest of the server (`hide-join-quit-messages`).
-- **Persistence**: `persist-on-rejoin` keeps a player vanished across a relog — state is stored per-player and Folia/thread-safe (`ConcurrentHashMap`-backed).
+- **Persistence**: `persist-on-rejoin` keeps a player vanished across a relog : state is stored per-player and Folia/thread-safe (`ConcurrentHashMap`-backed).
 - **op-see**: players with `plainbase.vanish.see` (OPs by default) can always see vanished players regardless of the above.
 
 ## Commands
@@ -48,4 +48,4 @@ vanish:
     vanish:
       enabled: true
 ```
-> There used to be a `hide-armor` / "ghost mode" toggle in earlier betas. It has been removed — vanish now **always** fully hides the player (armor included); there is no partial/ghost visibility mode anymore. If you're migrating an old config, drop that key.
+> There used to be a `hide-armor` / "ghost mode" toggle in earlier betas. It has been removed : vanish now **always** fully hides the player (armor included); there is no partial/ghost visibility mode anymore. If you're migrating an old config, drop that key.

@@ -1,11 +1,11 @@
 # Spawn Module
 
-Config file: `modules/spawn.yml` — current version: **1.2** — [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/spawn.yml)
+Config file: `modules/spawn.yml` : current version: **1.2** : [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/spawn.yml)
 Enable via `config.yml` → `modules.spawn: true`
 
 ## Features
 - A global **spawn point** (`/spawn`) that any player can teleport to.
-- A separate **first-join spawn point** — new players are teleported here on their very first join, independent of the global spawn.
+- A separate **first-join spawn point** : new players are teleported here on their very first join, independent of the global spawn.
 - Both points support setting exact coordinates or relative coordinates (`~`) at your current position.
 - Each sub-feature (global spawn, first-join spawn) can be disabled independently, and each command can be individually toggled off in the config.
 
@@ -53,7 +53,7 @@ commands:
   disablefirstspawn:
     enabled: true
 ```
-- `spawn.enabled` / `first-spawn.enabled` are set automatically to `true` the moment you run `/setspawn` or `/setfirstspawn` — you don't need to flip them by hand, but `/disablespawn` / `/disablefirstspawn` flip them back off.
+- `spawn.enabled` / `first-spawn.enabled` are set automatically to `true` the moment you run `/setspawn` or `/setfirstspawn` : you don't need to flip them by hand, but `/disablespawn` / `/disablefirstspawn` flip them back off.
 - Each entry under `commands:` lets you disable an individual sub-command without touching permissions.
 
-> Known quirk: `/setfirstspawn` internally writes to a `firstspawn.location...` path (no hyphen) while the enabled flag lives under `first-spawn.enabled` (with a hyphen). This is intentional/inherited behavior, not a bug — don't "fix" it by hand-editing the YAML structure.
+> Known quirk: `/setfirstspawn` internally writes to a `firstspawn.location...` path (no hyphen) while the enabled flag lives under `first-spawn.enabled` (with a hyphen). This is intentional/inherited behavior, not a bug : don't "fix" it by hand-editing the YAML structure.

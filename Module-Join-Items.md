@@ -1,9 +1,9 @@
 # Join Items Module
 
-Config file: `modules/joinitems.yml` — current version: **1.1** — [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/joinitems.yml)
+Config file: `modules/joinitems.yml` : current version: **1.2** : [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/joinitems.yml)
 Enable via `config.yml` → `modules.joinitems: true`
 
-> ⚠ In an upcoming version, every item under `items:` gets its own `enabled: true/false` flag (defaulting to `false` in the shipped example config). Reason: previously, simply flipping `modules.joinitems: true` on immediately gave every player the 5 example items in slots 0/2/4/6/8 — overwriting whatever was already there. Check the [Releases page](https://github.com/j-gaertig/PlainBase/releases); if you're on that version, you now set `enabled: true` per item you actually want live.
+> Each example item is disabled by default. Set its `enabled` value to `true` before it is given to players.
 
 ## Features
 - Automatically gives a configurable set of items to every player when they join.
@@ -11,7 +11,7 @@ Enable via `config.yml` → `modules.joinitems: true`
 - Supports custom **player-head skulls** (`skull-owner`, supports `%player%` for "give the clicking/joining player their own head").
 - Per-item **protection flags** so these items can't be misused like normal inventory items.
 - `settings.op-bypass` lets OPs skip the item-giving (and its protections) entirely.
-- No commands — purely event-driven on `PlayerJoinEvent`.
+- No commands : purely event-driven on `PlayerJoinEvent`.
 
 ## Protection flags
 Each item's `flags:` list supports any combination of:
@@ -60,6 +60,6 @@ items:
 settings:
   op-bypass: false
 ```
-- Item keys (`spawn-teleporter`, `profile`, ...) are just internal identifiers — name them however you like, and add or remove as many items as you want.
+- Item keys (`spawn-teleporter`, `profile`, ...) are just internal identifiers : name them however you like, and add or remove as many items as you want.
 - `slot` is the hotbar/inventory slot index (0-35 for the full inventory, 0-8 for the hotbar row).
 - Every item is internally tagged with a persistent-data-container key so PlainBase can reliably tell "one of my join items" apart from a player's regular items, even after inventory moves.

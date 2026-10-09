@@ -1,12 +1,12 @@
 # PlainBase Wiki
 
-**PlainBase** is a lightweight, modular all-in-one core plugin for Paper, Purpur and Folia servers (Minecraft 1.21.6 – 26.2). Every feature is its own module that you can enable or disable independently in `config.yml` — no need to run 20 separate plugins for basic server functionality.
+**PlainBase** is a lightweight, modular all-in-one core plugin for Paper, Purpur and Folia servers (Minecraft versions listed in the release notes). Every feature is its own module that you can enable or disable independently in `config.yml`. See the release notes for supported versions.
 
 This wiki covers every module, every config option and the plugin's config versioning system in detail. The [README](https://github.com/j-gaertig/PlainBase#readme) only gives a quick overview; for anything specific, check here.
 
 ## Getting Started
 - [Installation](Installation)
-- [Configuration & Config Versioning](Configuration-and-Versioning) — **read this first**, especially if you're updating from an older version.
+- [Configuration & Config Versioning](Configuration-and-Versioning) : **read this first**, especially if you're updating from an older version.
 - [General Commands](Commands) (`/plainbase reload|toggle|update`)
 - [Permissions](Permissions)
 - [PlaceholderAPI Support](PlaceholderAPI)

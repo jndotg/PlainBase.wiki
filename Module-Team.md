@@ -1,16 +1,16 @@
 # Team Module
 
-Config file: `modules/team.yml` — current version: **1.1** — [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/team.yml)
+Config file: `modules/team.yml` : current version: **1.2** : [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/team.yml)
 Enable via `config.yml` → `modules.team: true`
 
 ## Features
-- **Config-only team definitions.** Teams (id, display name, color) can only be created/removed in `modules/team.yml` — nobody can create teams in-game. Everything else (membership, roles, invites, join requests) is runtime state.
-- **MiniMessage colors**, including gradients and `<rainbow>` — used for the team's display name in chat, `/team list`/`info`, and placeholders.
+- **Config-only team definitions.** Teams (id, display name, color) can only be created/removed in `modules/team.yml` : nobody can create teams in-game. Everything else (membership, roles, invites, join requests) is runtime state.
+- **MiniMessage colors**, including gradients and `<rainbow>` : used for the team's display name in chat, `/team list`/`info`, and placeholders.
 - **UUID-based storage.** Membership, roles, invites and join requests are all stored by UUID under `plugins/PlainBase/data/teams/`, so renaming a Minecraft account never breaks a team.
 - **Two roles per team**, independent per team if a player is in several: `MEMBER` and `ADMIN`.
   - Every server OP (and anyone with `plainbase.admin` / `plainbase.team.admin`) automatically acts as admin on **every** team, regardless of stored role.
   - Everyone else starts as `MEMBER` when joining a team. Members may only leave; admins can invite/add/kick/setrole/manage requests.
-  - Promote/demote with `/team setrole <team> <player> <member|admin>` — only an existing admin (or console) can do this.
+  - Promote/demote with `/team setrole <team> <player> <member|admin>` : only an existing admin (or console) can do this.
 - **Join flow, two ways:**
   - `/team invite <team> <player>` → the player gets a message immediately (or a reminder on next join if offline) and must run `/team accept [team]` or `/team deny [team]`.
   - `/team add <team> <player>` → adds the player directly, no confirmation needed.
@@ -21,13 +21,13 @@ Enable via `config.yml` → `modules.team: true`
   /gamemode creative @a[team=pb_red]
   /tp @a[team=pb_red] 0 100 0
   ```
-  Vanilla scoreboard teams only support one flat color for things like glow, so PlainBase maps your MiniMessage `color` to the closest vanilla color automatically — this is a small cosmetic accent only, it doesn't affect the selector.
-  > **Vanilla limitation:** a scoreboard entry (player name) can only be on **one** scoreboard team at a time. With the default `max-teams-per-player: 1` this never matters. If you raise that limit, only a player's most-recently-joined team is mirrored for selector purposes — every other membership is still fully tracked by PlainBase (roles, `/team info`, placeholders), just not selector-visible at the same time.
-  > **Folia:** Folia currently [considers all scoreboard API broken](https://github.com/PaperMC/Folia) (unrelated to PlainBase). On Folia the scoreboard mirror is automatically disabled — team membership, roles, commands and placeholders all work exactly the same, you just can't use `@a[team=pb_<id>]` selectors there.
+  Vanilla scoreboard teams only support one flat color for things like glow, so PlainBase maps your MiniMessage `color` to the closest vanilla color automatically : this is a small cosmetic accent only, it doesn't affect the selector.
+  > **Vanilla limitation:** a scoreboard entry (player name) can only be on **one** scoreboard team at a time. With the default `max-teams-per-player: 1` this never matters. If you raise that limit, only a player's most-recently-joined team is mirrored for selector purposes : every other membership is still fully tracked by PlainBase (roles, `/team info`, placeholders), just not selector-visible at the same time.
+  > **Folia:** Folia currently [considers all scoreboard API broken](https://github.com/PaperMC/Folia) (unrelated to PlainBase). On Folia the scoreboard mirror is automatically disabled : team membership, roles, commands and placeholders all work exactly the same, you just can't use `@a[team=pb_<id>]` selectors there.
 
 ## Commands
 
-Grammar is always **action first**: `/team <action> [team] [player] [role]`. Run bare `/team` for a permission-aware help listing — it only shows the subcommands you can actually use.
+Grammar is always **action first**: `/team <action> [team] [player] [role]`. Run bare `/team` for a permission-aware help listing : it only shows the subcommands you can actually use.
 
 | Command | Description | Permission |
 | :--- | :--- | :--- |
@@ -37,7 +37,7 @@ Grammar is always **action first**: `/team <action> [team] [player] [role]`. Run
 | `/team accept [team]` | Accept a pending invite. Team is optional if you only have one pending invite. | `plainbase.team.accept` |
 | `/team deny [team]` | Decline a pending invite. | `plainbase.team.deny` |
 | `/team leave [team]` | Leave a team you're in. Team is optional if you're only in one. | `plainbase.team.leave` |
-| `/team request <team>` | Ask to join a team — notifies its online admins. | `plainbase.team.request` |
+| `/team request <team>` | Ask to join a team : notifies its online admins. | `plainbase.team.request` |
 | `/team requests <team>` | List a team's pending join requests. Admin-only. | `plainbase.team.requests` |
 | `/team invite <team> <player>` | Invite a player (they must accept/deny). Admin-only. | `plainbase.team.invite` |
 | `/team add <team> <player>` | Add a player directly, no confirmation. Also accepts a pending join request. Admin-only. | `plainbase.team.add` |
@@ -46,9 +46,9 @@ Grammar is always **action first**: `/team <action> [team] [player] [role]`. Run
 | `/team setrole <team> <player> <member\|admin>` | Change a player's role in the team. Admin-only. | `plainbase.team.setrole` |
 | *(all Team commands)* | Grants every permission of this module, and acts as admin on every team. | `plainbase.team.admin` |
 
-"Admin-only" above means: the sender needs the listed permission node **and** must pass as admin for that specific team — either an actual stored `ADMIN` role in it, or OP / `plainbase.admin` / `plainbase.team.admin` as a blanket bypass. Having only the permission node without the per-team admin role (or bypass) still gets "You must be a team admin of `<team>` to do this."
+"Admin-only" above means: the sender needs the listed permission node **and** must pass as admin for that specific team : either an actual stored `ADMIN` role in it, or OP / `plainbase.admin` / `plainbase.team.admin` as a blanket bypass. Having only the permission node without the per-team admin role (or bypass) still gets "You must be a team admin of `<team>` to do this."
 
-Like every PlainBase command, all of the above default to **OP only** — grant the ones you want regular players to self-serve (`accept`, `deny`, `leave`, `request`, `requests`, `invites`, `list`, `info` are the usual candidates) via your permissions plugin. Every subcommand also has its own `team.commands.<name>.enabled` toggle in `modules/team.yml` if you want to disable just one without touching permissions. See [Permissions](https://github.com/j-gaertig/PlainBase/wiki/Permissions).
+Permission defaults for these commands vary. Most team command permissions default to everyone; administrative actions still require team-admin status. : grant the ones you want regular players to self-serve (`accept`, `deny`, `leave`, `request`, `requests`, `invites`, `list`, `info` are the usual candidates) via your permissions plugin. Every subcommand also has its own `team.commands.<name>.enabled` toggle in `modules/team.yml` if you want to disable just one without touching permissions. See [Permissions](https://github.com/j-gaertig/PlainBase/wiki/Permissions).
 
 ## Placeholders (requires PlaceholderAPI)
 | Placeholder | Description |
@@ -68,7 +68,7 @@ team:
   max-teams-per-player: 1
 
   # Every subcommand has its own toggle here. "team" is the master switch
-  # for the whole /team command tree — the rest are per-action fine control.
+  # for the whole /team command tree : the rest are per-action fine control.
   commands:
     team: { enabled: true }
     list: { enabled: true }
@@ -97,7 +97,7 @@ teams:
     color: "<rainbow>"
 
 messages:
-  # every player-facing line — full MiniMessage, %player%/%team%/%role%/%staff% placeholders
+  # every player-facing line : full MiniMessage, %player%/%team%/%role%/%staff% placeholders
   ...
 ```
-Runtime data (membership/roles/invites/requests) lives in `plugins/PlainBase/data/teams/*.yml` — don't edit `modules/team.yml`'s `teams:` section expecting it to change who's already a member; that only defines which teams *exist*.
+Runtime data (membership/roles/invites/requests) lives in `plugins/PlainBase/data/teams/*.yml` : don't edit `modules/team.yml`'s `teams:` section expecting it to change who's already a member; that only defines which teams *exist*.

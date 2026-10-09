@@ -1,18 +1,18 @@
 # Menu Module
 
-Config file: `modules/menu.yml` — current version: **1.0** — [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/menu.yml)
+Config file: `modules/menu.yml` : current version: **1.1** : [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/menu.yml)
 Enable via `config.yml` → `modules.menu: true`
 
 ## Features
-- Fully config-driven GUI menus — no code changes needed to add a new menu.
-- Each menu has a MiniMessage **title**, an inventory **size** (9–54, must be a multiple of 9), an optional **fill material** for empty slots, and per-slot **items**.
+- Fully config-driven GUI menus : no code changes needed to add a new menu.
+- Each menu has a MiniMessage **title**, an inventory **size** (9-54, must be a multiple of 9), an optional **fill material** for empty slots, and per-slot **items**.
 - Each item can, on click:
   - run one or more **commands** as the player (`%player%` supported),
   - play a **sound**,
   - show a **message** to the clicking player,
   - **close** the menu.
-- Menus are always **locked GUIs**: players can never move, take, or drop items in the menu, and clicks in their own inventory while a menu is open below it are also cancelled — there is no "show player inventory" mode.
-- Full **PlaceholderAPI** support (if installed) in titles, item names, lore and messages — e.g. `%player_name%`, `%plainbase_vanished%`.
+- Menus are always **locked GUIs**: players can never move, take, or drop items in the menu, and clicks in their own inventory while a menu is open below it are also cancelled : there is no "show player inventory" mode.
+- Full **PlaceholderAPI** support (if installed) in titles, item names, lore and messages : e.g. `%player_name%`, `%plainbase_vanished%`.
 
 ## Commands
 | Command | Description | Permission |
@@ -49,7 +49,7 @@ menus:
         commands:
           - "spawn"
 ```
-- Menu keys (`example`) are the identifier used with `/menu open <name>`, `/menu delete <name>`, etc. — pick descriptive kebab-case names.
+- Menu keys (`example`) are the identifier used with `/menu open <name>`, `/menu delete <name>`, etc. : pick descriptive kebab-case names.
 - `items` keys are **slot indices as strings** (note the quotes: `'11'`), 0-indexed from top-left, left to right, top to bottom.
 - `sound` accepts any Bukkit `Sound` enum name.
 - You can add as many menus as you like under `menus:`.
