@@ -1,6 +1,6 @@
 # Messages & Broadcasts Module
 
-Config file: `modules/messages.yml` : current version: **1.1** : [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/messages.yml)
+Config file: `modules/messages.yml` : current version: **1.1** : [view current default on GitHub](https://github.com/jndotg/PlainBase/blob/main/src/main/resources/modules/messages.yml)
 Enable via `config.yml` → `modules.messages: true`
 
 > The example MOTD and broadcasts are disabled by default. Enable and edit them in `modules/messages.yml`.

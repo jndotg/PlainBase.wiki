@@ -7,7 +7,7 @@
 - Spigot/Bukkit (without Paper) is **not** supported : PlainBase relies on Paper-only APIs (Brigadier command registration, region schedulers, etc.).
 
 ## Steps
-1. Download the `PlainBase-<version>.jar` from the [latest release](https://github.com/j-gaertig/PlainBase/releases/latest), [Modrinth](https://modrinth.com/plugin/plainbase) or [Hangar](https://hangar.papermc.io/j-gaertig/PlainBase).
+1. Download the `PlainBase-<version>.jar` from the [latest release](https://github.com/jndotg/PlainBase/releases/latest), [Modrinth](https://modrinth.com/plugin/plainbase) or [Hangar](https://hangar.papermc.io/jndotg/PlainBase).
 2. Drop the jar into your server's `plugins/` folder.
 3. Start (or restart) the server. This generates:
    - `plugins/PlainBase/config.yml` : the master file, only used to enable/disable modules.
@@ -22,4 +22,4 @@
 ## Updating PlainBase
 1. Replace the old jar in `plugins/` with the new one and restart the server.
 2. Check the console/OP join warnings for outdated config files : PlainBase does **not** silently rewrite your configs. See [Configuration & Versioning](Configuration-and-Versioning) for exactly how this works and what to do about it.
-3. Read the release notes on the [Releases page](https://github.com/j-gaertig/PlainBase/releases) for anything module-specific.
+3. Read the release notes on the [Releases page](https://github.com/jndotg/PlainBase/releases) for anything module-specific.

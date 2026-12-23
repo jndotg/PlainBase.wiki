@@ -1,6 +1,6 @@
 # Menu Module
 
-Config file: `modules/menu.yml` : current version: **1.1** : [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/menu.yml)
+Config file: `modules/menu.yml` : current version: **1.1** : [view current default on GitHub](https://github.com/jndotg/PlainBase/blob/main/src/main/resources/modules/menu.yml)
 Enable via `config.yml` → `modules.menu: true`
 
 ## Features

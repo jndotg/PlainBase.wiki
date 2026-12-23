@@ -22,4 +22,4 @@ The [Moderation module](Module-Moderation) defaults to a local SQLite file with 
 That only works if **all** connected servers point at the same MySQL database with `storage.type: mysql` in `modules/moderation.yml` : the default SQLite backend is local to a single server only.
 
 **Where do I report a bug or request a feature?**
-Open an issue on [GitHub](https://github.com/j-gaertig/PlainBase/issues).
+Open an issue on [GitHub](https://github.com/jndotg/PlainBase/issues).

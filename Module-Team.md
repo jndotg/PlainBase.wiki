@@ -1,6 +1,6 @@
 # Team Module
 
-Config file: `modules/team.yml` : current version: **1.2** : [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/team.yml)
+Config file: `modules/team.yml` : current version: **1.2** : [view current default on GitHub](https://github.com/jndotg/PlainBase/blob/main/src/main/resources/modules/team.yml)
 Enable via `config.yml` → `modules.team: true`
 
 ## Features
@@ -48,7 +48,7 @@ Grammar is always **action first**: `/team <action> [team] [player] [role]`. Run
 
 "Admin-only" above means: the sender needs the listed permission node **and** must pass as admin for that specific team : either an actual stored `ADMIN` role in it, or OP / `plainbase.admin` / `plainbase.team.admin` as a blanket bypass. Having only the permission node without the per-team admin role (or bypass) still gets "You must be a team admin of `<team>` to do this."
 
-Permission defaults for these commands vary. Most team command permissions default to everyone; administrative actions still require team-admin status. : grant the ones you want regular players to self-serve (`accept`, `deny`, `leave`, `request`, `requests`, `invites`, `list`, `info` are the usual candidates) via your permissions plugin. Every subcommand also has its own `team.commands.<name>.enabled` toggle in `modules/team.yml` if you want to disable just one without touching permissions. See [Permissions](https://github.com/j-gaertig/PlainBase/wiki/Permissions).
+Permission defaults for these commands vary. Most team command permissions default to everyone; administrative actions still require team-admin status. : grant the ones you want regular players to self-serve (`accept`, `deny`, `leave`, `request`, `requests`, `invites`, `list`, `info` are the usual candidates) via your permissions plugin. Every subcommand also has its own `team.commands.<name>.enabled` toggle in `modules/team.yml` if you want to disable just one without touching permissions. See [Permissions](https://github.com/jndotg/PlainBase/wiki/Permissions).
 
 ## Placeholders (requires PlaceholderAPI)
 | Placeholder | Description |

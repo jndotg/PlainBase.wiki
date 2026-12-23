@@ -2,7 +2,7 @@
 
 **PlainBase** is a lightweight, modular all-in-one core plugin for Paper, Purpur and Folia servers (Minecraft versions listed in the release notes). Every feature is its own module that you can enable or disable independently in `config.yml`. See the release notes for supported versions.
 
-This wiki covers every module, every config option and the plugin's config versioning system in detail. The [README](https://github.com/j-gaertig/PlainBase#readme) only gives a quick overview; for anything specific, check here.
+This wiki covers every module, every config option and the plugin's config versioning system in detail. The [README](https://github.com/jndotg/PlainBase#readme) only gives a quick overview; for anything specific, check here.
 
 ## Getting Started
 - [Installation](Installation)
@@ -28,8 +28,8 @@ This wiki covers every module, every config option and the plugin's config versi
 - [Support & Community](Support-and-Community)
 
 ## Links
-- [GitHub Repository](https://github.com/j-gaertig/PlainBase)
-- [Releases](https://github.com/j-gaertig/PlainBase/releases)
+- [GitHub Repository](https://github.com/jndotg/PlainBase)
+- [Releases](https://github.com/jndotg/PlainBase/releases)
 - [Modrinth](https://modrinth.com/plugin/plainbase)
-- [Hangar](https://hangar.papermc.io/j-gaertig/PlainBase)
-- [Report an Issue](https://github.com/j-gaertig/PlainBase/issues)
+- [Hangar](https://hangar.papermc.io/jndotg/PlainBase)
+- [Report an Issue](https://github.com/jndotg/PlainBase/issues)

@@ -1,6 +1,6 @@
 # Moderation Module (Ban, Tempban, Kick & IP-Ban)
 
-Config file: `modules/moderation.yml` : current version: **2.0** : [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/moderation.yml)
+Config file: `modules/moderation.yml` : current version: **2.0** : [view current default on GitHub](https://github.com/jndotg/PlainBase/blob/main/src/main/resources/modules/moderation.yml)
 Enable via `config.yml` → `modules.moderation: true`
 
 This is the only module backed by a **real database** instead of a YAML file : punishments are persisted in SQLite or MySQL, not `plugins/PlainBase/config.yml`.

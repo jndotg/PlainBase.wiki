@@ -1,6 +1,6 @@
 # Join Items Module
 
-Config file: `modules/joinitems.yml` : current version: **1.2** : [view current default on GitHub](https://github.com/j-gaertig/PlainBase/blob/main/src/main/resources/modules/joinitems.yml)
+Config file: `modules/joinitems.yml` : current version: **1.2** : [view current default on GitHub](https://github.com/jndotg/PlainBase/blob/main/src/main/resources/modules/joinitems.yml)
 Enable via `config.yml` → `modules.joinitems: true`
 
 > Each example item is disabled by default. Set its `enabled` value to `true` before it is given to players.
